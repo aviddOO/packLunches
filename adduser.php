@@ -10,7 +10,7 @@ if ($_POST["role"]=="student"){
 }
 
 
-$stmt=$conn->prepare("INSERT INTO  tableusers
+$stmt=$conn->prepare("INSERT INTO  TableUsers
 (UserID, Forename, Surname, House, Year, Balance, Password, Role, Username)
 VALUES
 (NULL, :Forename, :Surname, :House, :Year, :Balance, :Password, :Role, :Username)");
