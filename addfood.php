@@ -2,22 +2,25 @@
 print_r($_POST);
 include_once("connection.php");
 
-if ($_POST["category"]=="sandwhich"){
-    $role=0;
-}elif($_POST["category"]=="drink"){
-    $role=1;
-}elif($_POST["category"]=="snack"){
-    $role=2;
+$category = null;
+
+if ($_POST["category"] == "sandwich") {
+    $category = 0;
+} elseif ($_POST["category"] == "drink") {
+    $category = 1;
+} elseif ($_POST["category"] == "snack") {
+    $category = 2;
 }
 
-$stmt=$conn->prepare("INSERT INTO  TableFood
+$stmt = $conn->prepare("INSERT INTO TableFood
 (FoodName, Description, Category, Price, Stock)
 VALUES
-(NULL, :FoodID, :FoodName, :Description, :Category, :Price, :Stock)");
-$stmt->bindParam(':Foodname', $_post['foodname']);
-$stmt->bindParam(':Description', $_post['description']);
+(:FoodName, :Description, :Category, :Price, :Stock)");
+
+$stmt->bindParam(':FoodName', $_POST['foodname']);
+$stmt->bindParam(':Description', $_POST['description']);
 $stmt->bindParam(':Category', $category);
-$stmt->bindParam(':Price', $_post['price']);
-$stmt->bindParam(':Stock', $_post['stock']);
+$stmt->bindParam(':Price', $_POST['price']);
+$stmt->bindParam(':Stock', $_POST['stock']);
 $stmt->execute();
 ?>

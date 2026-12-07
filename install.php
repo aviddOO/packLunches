@@ -29,17 +29,17 @@ Role TINYINT(1) NOT NULL,
 Username VARCHAR(30) NOT NULL);
 ");
 
-$stmt->execute();
-echo("Table TableFood created successfully<br>");
-$stmt=$conn->prepare("DROP TABLE IF EXISTS TableFood;
-CREATE TABLE TableFood
-(FoodID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+$stmt = $conn->prepare("DROP TABLE IF EXISTS TableFood;
+CREATE TABLE TableFood (
+FoodID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 FoodName VARCHAR(40) NOT NULL,
 Description VARCHAR(200) NOT NULL,
 Category VARCHAR(20) NOT NULL,
-Price DECIMAL(15,2) NOT NULL);
-Stock DECIMAL(15,2) NOT NULL);
+Price DECIMAL(15,2) NOT NULL,
+Stock INT(6) NOT NULL);
 ");
+$stmt->execute();
+echo("Table TableFood created successfully<br>");
 
 $stmt->execute();
 echo("Table Order created successfully<br>");
