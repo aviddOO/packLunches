@@ -13,9 +13,6 @@ $sql = "USE lunchesd126";
 $conn->exec($sql);
 echo("Database selected successfully<br>");
 
-
-$stmt->execute();
-echo("Table TableUsers created successfully<br>");
 $stmt=$conn->prepare("DROP TABLE IF EXISTS TableUsers;
 CREATE TABLE TableUsers
 (UserID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -28,6 +25,8 @@ Password VARCHAR(200) NOT NULL,
 Role TINYINT(1) NOT NULL,
 Username VARCHAR(30) NOT NULL);
 ");
+$stmt->execute();
+echo("Table TableUsers created successfully<br>");
 
 $stmt = $conn->prepare("DROP TABLE IF EXISTS TableFood;
 CREATE TABLE TableFood (
@@ -41,8 +40,6 @@ Stock INT(6) NOT NULL);
 $stmt->execute();
 echo("Table TableFood created successfully<br>");
 
-$stmt->execute();
-echo("Table Order created successfully<br>");
 $stmt=$conn->prepare("DROP TABLE IF EXISTS TableOrder;
 CREATE TABLE TableOrder
 (OrderID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -50,9 +47,9 @@ Status  VARCHAR(20) NOT NULL,
 UserID INT(4) NOT NULL,
 Orderdate DATETIME);
 ");
-
 $stmt->execute();
-echo("Table TableBasket created sucessfully");
+echo("Table Order created successfully<br>");
+
 $stmt=$conn->prepare("DROP TABLE IF EXISTS TableBasket;
 CREATE TABLE TableBasket
 (OrderID INT(4) NOT NULL,
@@ -60,3 +57,5 @@ Quantity  INT(2) DEFAULT 1,
 FoodID INT(4) NOT NULL,
 PRIMARY KEY (OrderID, FoodID));
 ");
+$stmt->execute();
+echo("Table TableBasket created sucessfully");
