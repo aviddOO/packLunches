@@ -27,15 +27,18 @@ Username VARCHAR(30) NOT NULL);
 ");
 $stmt->execute();
 echo("Table TableUsers created successfully<br>");
+$defaultPassword = password_hash('123456789', PASSWORD_DEFAULT);
+
 #populate with default data
 $stmt=$conn->prepare("INSERT INTO  TableUsers
 (UserID, Forename, Surname, House, Year, Balance, Password, Role, Username)
 VALUES
-(NULL, 'bob', 'smith', 'StA', 12, 15.50, '123456789', 0,'smih.b'),
-(NULL, 'jane', 'smith', 'D', 9, 5.50, '123456789', 0,'smih.j'),
-(NULL, 'bob', 'jones', 'Sc', 12, 15.50, '123456789', 1,'jones.b')
+(NULL, 'bob', 'smith', 'StA', 12, 15.50, :password, 0,'smih.b'),
+(NULL, 'jane', 'smith', 'D', 9, 5.50, :password, 0,'smih.j'),
+(NULL, 'bob', 'jones', 'Sc', 12, 15.50, :password, 1,'jones.b')
 ");
 
+$stmt->bindParam(':password', $defaultPassword);
 $stmt->execute();
 
 $stmt = $conn->prepare("DROP TABLE IF EXISTS TableFood;
