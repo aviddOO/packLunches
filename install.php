@@ -49,6 +49,15 @@ Stock INT(6) NOT NULL);
 ");
 $stmt->execute();
 echo("Table TableFood created successfully<br>");
+#populate with default data
+$stmt=$conn->prepare("INSERT INTO TableFood
+(FoodID, FoodName, Description, Category, Price, Stock)
+VALUES
+(NULL, 'fanta', 'fizzy drink', 1, 1.50, 5),
+(NULL, 'mars bar', 'chocolate bar', 2, 1.00, 10),
+(NULL, 'cheese sandwich', 'white bread', 3, 2.50, 8)
+");
+$stmt->execute();
 
 $stmt=$conn->prepare("DROP TABLE IF EXISTS TableOrder;
 CREATE TABLE TableOrder
